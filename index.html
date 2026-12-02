@@ -2154,7 +2154,7 @@
 
     function renderSetupPlayerFields() {
       const count = parseInt(document.getElementById('setupCountSelect').value) || 3;
-      const defaults = ['Minh Anh', 'Gia Bảo', 'Khánh Linh', 'Hoàng Nam', 'Thảo Vy', 'Đức Huy'];
+      const defaults = ['Hiếu Tâm', 'Trí Thành', 'Tâm Nhi', 'Hà Linh', 'Kiều Linh', 'Đức Huy'];
       const container = document.getElementById('setupPlayerFieldsContainer');
       if (!container) return;
       container.innerHTML = '';
@@ -2369,7 +2369,7 @@
         document.getElementById('gameLogBanner').innerHTML = `📜 <strong>${p.name}</strong> kích hoạt <strong>Bình Ngô Đại Cáo</strong>, nhận thêm <strong>+${gain} Điểm Đại Việt</strong>!`;
       } else if (card.id === 'dien_hong') {
         p.pts += 3;
-        document.getElementById('gameLogBanner').innerHTML = `🗣️ <strong>${p.name}</strong> triệu tập <strong>Hội Nghị Diên Hồng</strong> và nhận <strong>+3 Điểm Đại Việt</strong>!`;
+        document.getElementById('gameLogBanner').innerHTML = `🗣️ <strong>${p.name}</strong> triệu tập <strong>Hội Nghị Diên Hồng</strong> và nhận <strong>+30 Điểm Đại Việt</strong>!`;
       } else if (card.id === 'coc_bach_dang') {
         boardGame.traps[p.pos] = p.id;
         document.getElementById('gameLogBanner').innerHTML = `🪵 <strong>${p.name}</strong> đặt bẫy <strong>Cọc Bạch Đằng</strong> tại Ô ${p.pos + 1}!`;
@@ -2377,7 +2377,7 @@
         p.skipNextTurn = false;
         p.noRewardNextTile = false;
         p.pts += 2;
-        document.getElementById('gameLogBanner').innerHTML = `✨ <strong>${p.name}</strong> dùng <strong>Lệnh Xá Tội</strong>: Xóa bỏ mọi trạng thái bất lợi và nhận +2 điểm!`;
+        document.getElementById('gameLogBanner').innerHTML = `✨ <strong>${p.name}</strong> dùng <strong>Lệnh Xá Tội</strong>: Xóa bỏ mọi trạng thái bất lợi và nhận +20 điểm!`;
       }
       renderPlayableBoard();
       renderPlayableSidebar();
@@ -2465,7 +2465,7 @@
           if (owner) owner.pts += 1;
           renderPlayableBoard();
           renderPlayableSidebar();
-          showSimpleTurnModal('Sập Bẫy Cọc Bạch Đằng!', '🪵', `Bạn vướng bẫy của <strong>${owner ? owner.name : 'đối thủ'}</strong>! Dừng bước ngay tại chỗ, mất <strong>2 điểm</strong> và chuyển <strong>1 điểm</strong> cho chủ bẫy.`);
+          showSimpleTurnModal('Sập Bẫy Cọc Bạch Đằng!', '🪵', `Bạn vướng bẫy của <strong>${owner ? owner.name : 'đối thủ'}</strong>! Dừng bước ngay tại chỗ, mất <strong>20 điểm</strong> và chuyển <strong>10 điểm</strong> cho chủ bẫy.`);
           return;
         }
 
@@ -2491,11 +2491,11 @@
       if (tile.type === 'khoi-hanh') {
         playSuccessChime();
         player.pts += 2;
-        showSimpleTurnModal('Ô Khởi Hành', '🥁', 'Dừng chân tại Kinh Thành Thăng Long! Bạn nhận <strong>+2 Điểm Đại Việt</strong>.');
+        showSimpleTurnModal('Ô Khởi Hành', '🥁', 'Dừng chân tại Kinh Thành Thăng Long! Bạn nhận <strong>+20 Điểm Đại Việt</strong>.');
       } else if (tile.type === 'nghi-chan') {
         playSuccessChime();
         player.pts += 1;
-        showSimpleTurnModal(`Ô Nghỉ Chân – ${tile.sub}`, '🪷', 'Trạm dừng nghỉ an toàn, nhận <strong>+1 Điểm Đại Việt</strong> khích lệ.');
+        showSimpleTurnModal(`Ô Nghỉ Chân – ${tile.sub}`, '🪷', 'Trạm dừng nghỉ an toàn, nhận <strong>+10 Điểm Đại Việt</strong> khích lệ.');
       } else if (tile.type === 'lat-keo') {
         openDrawLatKeoModal(player);
       } else if (tile.type === 'bien-co') {
